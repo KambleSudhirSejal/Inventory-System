@@ -4,7 +4,7 @@ A full-stack inventory management web application built with React (Vite) on the
 
 ## Live Deployment
 
-- **Frontend (Netlify):** [https://stockwise-inventory-system.netlify.app/dashboard](https://stockwise-inventory-system.netlify.app/dashboard)
+- **Frontend (Netlify):** [https://stockwise-inventory-system.netlify.app](https://stockwise-inventory-system.netlify.app)
 - **Backend API (Render):** `https://inventory-deployment-latest-muz5.onrender.com`
 - **Repository:** `https://github.com/KambleSudhirSejal/Inventory-System`
 
