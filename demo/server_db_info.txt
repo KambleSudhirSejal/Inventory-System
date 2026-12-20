@@ -1,0 +1,13 @@
+$env:SPRING_APPLICATION_NAME=""
+$env:SPRING_DATASOURCE_URL=""
+
+postgresql://neondb_owner:ep-odd-unit-bof9k25j-pooler.c-11.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+
+
+jdbc:mysql://neondb_owner:npg_nUFiL1whjSd3@ep-billowing-bar-blgpd4ye-pooler.c-17.us-east-1.aws.neon.tech/inventory_db
+
+
+$env:DATASOURCE_URL="jdbc:postgresql://neondb_owner:ep-odd-unit-bof9k25j-pooler.c-11.us-east-2.aws.neon.tech/inventory_db"
+$env:DATASOURCE_USER="postgres"
+$env:DATASOURCE_PASSWORD="npg_teXyc6puwAQ3"
+$env:FRONTEND_URL="http://localhost:5173"

@@ -1,0 +1,162 @@
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { loginUser } from "../services/api";
+import AuthThemeToggle from "../components/AuthThemeToggle";
+import "../styling/Auth.css";
+
+const TAG = "[Stockwise:Login]";
+
+const Login = () => {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    identifier: "",
+    password: "",
+  });
+
+  const [errors, setErrors] = useState({});
+  const [message, setMessage] = useState({ text: "", type: "" });
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: "" }));
+  };
+
+  const validate = () => {
+    const newErrors = {};
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^[0-9]{10}$/;
+
+    if (!formData.identifier.trim()) {
+      newErrors.identifier = "Email or Mobile number is required";
+    } else if (
+      !emailRegex.test(formData.identifier) &&
+      !phoneRegex.test(formData.identifier)
+    ) {
+      newErrors.identifier = "Enter a valid email or 10-digit mobile number";
+    }
+
+    if (!formData.password) {
+      newErrors.password = "Password is required";
+    } else if (formData.password.length < 6) {
+      newErrors.password = "Password must be at least 6 characters";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setMessage({ text: "", type: "" });
+    if (!validate()) {
+      console.warn(TAG, "validation failed", errors);
+      return;
+    }
+
+    console.log(TAG, "loginUser() attempt", { identifier: formData.identifier.trim() });
+    try {
+      setLoading(true);
+      const response = await loginUser(formData);
+      const data = response.data;
+      console.log(TAG, "loginUser() success", {
+        hasToken: Boolean(data?.token),
+        user: data?.user || data,
+      });
+
+      if (data?.token) localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data?.user || data));
+
+      setMessage({ text: "Login successful! Redirecting...", type: "success" });
+      setTimeout(() => navigate("/dashboard", { replace: true }), 600);
+    } catch (error) {
+      console.error(TAG, "loginUser() failed", {
+        status: error.response?.status,
+        data: error.response?.data,
+        message: error.message,
+      });
+      const errData = error.response?.data;
+      const errText =
+        typeof errData === "string"
+          ? errData
+          : errData?.message || errData?.error || "Invalid credentials. Please try again.";
+      setMessage({ text: errText, type: "error" });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="auth-page">
+      <div className="auth-brand-panel">
+        <div className="brand-logo">
+          <div className="brand-icon">S</div>
+          <div className="brand-text">
+            <h3>stockwise</h3>
+            <span>Inventory, in sync</span>
+          </div>
+        </div>
+
+        <div className="brand-hero">
+          <h1>Good stock.<br />Clear picture.</h1>
+          <p>
+            Track products, record incoming purchases and outgoing sales, monitor
+            low-stock alerts, and keep your entire inventory in sync.
+          </p>
+        </div>
+
+        <div className="brand-footer">© 2026 Stockwise Inventory System</div>
+      </div>
+
+      <div className="auth-form-panel">
+        <AuthThemeToggle />
+
+        <div className="auth-card">
+          <h2>Welcome back</h2>
+          <p className="auth-subtitle">Sign in to your inventory workspace</p>
+
+          {message.text && (
+            <div className={`alert ${message.type}`}>{message.text}</div>
+          )}
+
+          <form onSubmit={handleSubmit} noValidate>
+            <div className="form-group">
+              <label>Email or Mobile No</label>
+              <input
+                type="text"
+                name="identifier"
+                value={formData.identifier}
+                onChange={handleChange}
+                placeholder="name@company.com or 10-digit number"
+              />
+              {errors.identifier && <span className="error">{errors.identifier}</span>}
+            </div>
+
+            <div className="form-group">
+              <label>Password</label>
+              <input
+                type="password"
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                placeholder="Enter your password"
+              />
+              {errors.password && <span className="error">{errors.password}</span>}
+            </div>
+
+            <button type="submit" className="btn-primary" disabled={loading}>
+              {loading ? "Signing in..." : "Sign in"}
+            </button>
+          </form>
+
+          <p className="switch-text">
+            Don't have an account? <Link to="/register">Create account</Link>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Login;
