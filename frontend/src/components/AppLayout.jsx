@@ -93,9 +93,25 @@ const AppLayout = () => {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
+  // Dynamic user display name & subtitle
+  const displayName =
+    [savedUser?.firstName, savedUser?.lastName].filter(Boolean).join(" ").trim() ||
+    savedUser?.name ||
+    savedUser?.username ||
+    savedUser?.email ||
+    "User";
+
+  const userSubtitle = savedUser?.email || savedUser?.phoneNo || "Workspace";
+
   const initials = savedUser?.firstName
     ? `${savedUser.firstName[0]}${savedUser.lastName?.[0] || ""}`.toUpperCase()
-    : "ML";
+    : displayName
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0])
+        .join("")
+        .toUpperCase() || "U";
 
   const currentTitle =
     navItems.find((item) => item.path === location.pathname)?.label || "Dashboard";
@@ -148,8 +164,8 @@ const AppLayout = () => {
         </nav>
 
         <div className="workspace-box">
-          <div className="ws-label">Sample workspace</div>
-          <div className="ws-name">Northstar Supply</div>
+          <div className="ws-label">{userSubtitle}</div>
+          <div className="ws-name">{displayName}</div>
           <button className="logout-btn" onClick={handleLogout}>
             Sign out
           </button>
@@ -173,7 +189,7 @@ const AppLayout = () => {
             </button>
 
             <div className="topbar-title">
-              <span>Northstar Supply / Workspace</span>
+              <span>{displayName} / Workspace</span>
               <h2>{currentTitle}</h2>
             </div>
           </div>
@@ -195,7 +211,9 @@ const AppLayout = () => {
             <button type="button" className="btn-green" onClick={() => navigate("/stock-out")}>
               ⇄ Sale
             </button>
-            <div className="avatar-circle">{initials}</div>
+            <div className="avatar-circle" title={displayName}>
+              {initials}
+            </div>
           </div>
         </header>
 
