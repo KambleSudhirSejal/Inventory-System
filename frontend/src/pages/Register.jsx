@@ -248,8 +248,8 @@ const Register = () => {
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
-                  placeholder="Enter your password"
-                  autoComplete="current-password"
+                  placeholder="Min 6 characters"
+                  autoComplete="new-password"
                 />
                 {errors.password && <span className="error">{errors.password}</span>}
               </div>
@@ -257,96 +257,97 @@ const Register = () => {
               <div className="form-group">
                 <label>Confirm Password</label>
                 <PasswordInput
-                  name="password"
-                  value={formData.password}
+                  name="confirmPassword"
+                  value={formData.confirmPassword}
                   onChange={handleChange}
-                  placeholder="Enter your password"
-                  autoComplete="current-password"
+                  placeholder="Re-enter password"
+                  autoComplete="new-password"
+                  ariaLabelShow="Show confirm password"
+                  ariaLabelHide="Hide confirm password"
                 />
+                {errors.confirmPassword && (
+                  <span className="error">{errors.confirmPassword}</span>
+                )}
               </div>
-              {errors.confirmPassword && (
-                <span className="error">{errors.confirmPassword}</span>
-              )}
             </div>
+
+            <h4 className="section-title">Address Details</h4>
+
+            <div className="form-group">
+              <label>Street</label>
+              <input
+                type="text"
+                name="street"
+                value={formData.address.street}
+                onChange={handleAddressChange}
+                placeholder="Indora"
+              />
+              {errors.street && <span className="error">{errors.street}</span>}
+            </div>
+
+            <div className="form-row">
+              <div className="form-group">
+                <label>City</label>
+                <input
+                  type="text"
+                  name="city"
+                  value={formData.address.city}
+                  onChange={handleAddressChange}
+                  placeholder="Nagpur"
+                />
+                {errors.city && <span className="error">{errors.city}</span>}
+              </div>
+
+              <div className="form-group">
+                <label>State</label>
+                <input
+                  type="text"
+                  name="state"
+                  value={formData.address.state}
+                  onChange={handleAddressChange}
+                  placeholder="Maharashtra"
+                />
+                {errors.state && <span className="error">{errors.state}</span>}
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="form-group">
+                <label>Country</label>
+                <input
+                  type="text"
+                  name="country"
+                  value={formData.address.country}
+                  onChange={handleAddressChange}
+                  placeholder="India"
+                />
+                {errors.country && <span className="error">{errors.country}</span>}
+              </div>
+
+              <div className="form-group">
+                <label>Zip Code</label>
+                <input
+                  type="text"
+                  name="zipCode"
+                  value={formData.address.zipCode}
+                  onChange={handleAddressChange}
+                  placeholder="440014"
+                />
+                {errors.zipCode && <span className="error">{errors.zipCode}</span>}
+              </div>
+            </div>
+
+            <button type="submit" className="btn-primary" disabled={loading}>
+              {loading ? "Creating account..." : "Create account"}
+            </button>
+          </form>
+
+          <p className="switch-text">
+            Already have an account? <Link to="/login">Sign in</Link>
+          </p>
         </div>
-
-        <h4 className="section-title">Address Details</h4>
-
-        <div className="form-group">
-          <label>Street</label>
-          <input
-            type="text"
-            name="street"
-            value={formData.address.street}
-            onChange={handleAddressChange}
-            placeholder="Indora"
-          />
-          {errors.street && <span className="error">{errors.street}</span>}
-        </div>
-
-        <div className="form-row">
-          <div className="form-group">
-            <label>City</label>
-            <input
-              type="text"
-              name="city"
-              value={formData.address.city}
-              onChange={handleAddressChange}
-              placeholder="Nagpur"
-            />
-            {errors.city && <span className="error">{errors.city}</span>}
-          </div>
-
-          <div className="form-group">
-            <label>State</label>
-            <input
-              type="text"
-              name="state"
-              value={formData.address.state}
-              onChange={handleAddressChange}
-              placeholder="Maharashtra"
-            />
-            {errors.state && <span className="error">{errors.state}</span>}
-          </div>
-        </div>
-
-        <div className="form-row">
-          <div className="form-group">
-            <label>Country</label>
-            <input
-              type="text"
-              name="country"
-              value={formData.address.country}
-              onChange={handleAddressChange}
-              placeholder="India"
-            />
-            {errors.country && <span className="error">{errors.country}</span>}
-          </div>
-
-          <div className="form-group">
-            <label>Zip Code</label>
-            <input
-              type="text"
-              name="zipCode"
-              value={formData.address.zipCode}
-              onChange={handleAddressChange}
-              placeholder="440014"
-            />
-            {errors.zipCode && <span className="error">{errors.zipCode}</span>}
-          </div>
-        </div>
-
-        <button type="submit" className="btn-primary" disabled={loading}>
-          {loading ? "Creating account..." : "Create account"}
-        </button>
-      </form>
-
-      <p className="switch-text">
-        Already have an account? <Link to="/login">Sign in</Link>
-      </p>
+      </div>
     </div>
-      </div >
-    </div >
   );
 };
 
